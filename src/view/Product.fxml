@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ProductController"
+            style="-fx-background-color:#ECF0F1;">
+
+    <!-- MAIN HBOX -->
+    <HBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <!-- LEFT PANEL -->
+        <VBox spacing="20" style="-fx-background-color:white; -fx-border-radius:10;"
+              prefWidth="800" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Billing - Product Management"
+                   style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+
+            <!-- ADD PRODUCT -->
+            <VBox spacing="8">
+                <Label text="Add Product" style="-fx-font-weight:bold; -fx-font-size:16;"/>
+                <TextField fx:id="addId" promptText="Product ID" prefWidth="300"/>
+                <TextField fx:id="addName" promptText="Product Name" prefWidth="300"/>
+                <TextField fx:id="addQty" promptText="Quantity" prefWidth="300"/>
+                <TextField fx:id="addPrice" promptText="Price" prefWidth="300"/>
+                <Button text="Add Product"
+                        onAction="#addProduct"
+                        style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-border-radius:5;"
+                        prefWidth="150"/>
+            </VBox>
+
+            <!-- EDIT PRODUCT -->
+            <VBox spacing="8">
+                <Label text="Edit Product" style="-fx-font-weight:bold; -fx-font-size:16;"/>
+                <Button text="Scan"
+                        onAction="#ScaneditProduct"
+                        style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                        prefWidth="100"/>
+                <TextField fx:id="editName" promptText="Product Name" prefWidth="300"/>
+                <TextField fx:id="editQty" promptText="Quantity" prefWidth="300"/>
+                <TextField fx:id="editPrice" promptText="Price" prefWidth="300"/>
+                <Button text="Edit Product"
+                        onAction="#editProduct"
+                        style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                        prefWidth="150"/>
+            </VBox>
+
+            <!-- SEARCH -->
+            <HBox spacing="10">
+                <TextField fx:id="searchId" promptText="Enter Product ID" HBox.hgrow="ALWAYS"/>
+                <Button text="Show"
+                        onAction="#showProductById"
+                        style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                        prefWidth="80"/>
+            </HBox>
+            <!--show all product-->
+            <HBox spacing="10">
+            <Button text="Show All Products"
+                    onAction="#showAllProducts"
+                    style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                    prefWidth="180"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <!--get our total value-->
+            <Button text="Get total value"
+                    onAction="#gettotalvalue"
+                    style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                    prefWidth="180"/>
+            <Region VBox.vgrow="ALWAYS"/>
+             <!--get totalvalue-->
+             <TextField fx:id="totalvalue" promptText="Total" prefWidth="100"
+                       style="-fx-background-color:white; -fx-border-color:#27AE60; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            </HBox>
+            
+        </VBox> 
+
+        <!-- RIGHT PANEL - TABLE -->
+        <VBox HBox.hgrow="ALWAYS" spacing="10">
+            
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="100"/>
+            </padding>
+
+            <TableView fx:id="productTable" prefHeight="100" prefWidth="0" >
+                <columns>
+                    <TableColumn fx:id="colId" text="Product ID" prefWidth="120"/>
+                    <TableColumn fx:id="colName" text="Name" prefWidth="200"/>
+                    <TableColumn fx:id="colQty" text="Quantity" prefWidth="100"/>
+                    <TableColumn fx:id="colPrice" text="Price" prefWidth="100"/>     
+                    <TableColumn fx:id="coltotalPrice" text="TotalPrice" prefWidth="100"/>    
+                </columns>
+            </TableView>
+            
+            <TableView fx:id="allproductTable" prefHeight="900" prefWidth="0" >
+                <columns>
+                    <TableColumn fx:id="allcolId" text="Product ID" prefWidth="120"/>
+                    <TableColumn fx:id="allcolName" text="Name" prefWidth="200"/>
+                    <TableColumn fx:id="allcolQty" text="Quantity" prefWidth="100"/>
+                    <TableColumn fx:id="allcolPrice" text="Price" prefWidth="100"/>     
+                    <TableColumn fx:id="allcoltotalPrice" text="TotalPrice" prefWidth="100"/>    
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
+
+</AnchorPane>

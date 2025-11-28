@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReportController"
+            style="-fx-background-color:#ECF0F1;"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- 🔹 Top Section: Title + Date Range -->
+    <VBox spacing="20"
+          AnchorPane.topAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20"
+          AnchorPane.bottomAnchor="20">
+        
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- Title -->
+        <Label text="Reports"
+               style="-fx-font-size:26px; -fx-font-weight:bold;"/>
+
+        <!-- 🔸 Date Range Selection -->
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="From:" style="-fx-font-size:16px;"/>
+            <DatePicker fx:id="startDatePicker" prefWidth="150"/>
+            <Label text="To:" style="-fx-font-size:16px;"/>
+            <DatePicker fx:id="endDatePicker" prefWidth="150"/>
+            <Button text="Generate Report" fx:id="btnGenerate" onAction="#onGenerateReport"
+                    style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-font-weight:bold;"/>
+            <Button text="Top Customer" fx:id="btntopcustomer" onAction="#ontopcustomer"
+                    style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-font-weight:bold;"/>
+        </HBox>
+
+        <!-- 🔹 Bills Table -->
+        <TableView fx:id="billsTable" VBox.vgrow="ALWAYS" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                <TableColumn fx:id="colBillId" text="Bill ID" prefWidth="100"/>
+                <TableColumn fx:id="colRole" text="Role" prefWidth="150"/>
+                <TableColumn fx:id="colProductId" text="Product ID" prefWidth="100"/>
+                <TableColumn fx:id="colProductname" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="colQty" text="Qty" prefWidth="100"/>
+                <TableColumn fx:id="colRate" text="Rate" prefWidth="100"/>
+                <TableColumn fx:id="colCustomerid" text="Customer ID" prefWidth="100"/>
+                <TableColumn fx:id="colCustomername" text="Customer Name" prefWidth="200"/>
+                <TableColumn fx:id="colTotalamt" text="Totalamount" prefWidth="150"/>
+                <TableColumn fx:id="colpayment" text="Payment" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+
+
+        <!-- 🔹 Analytics Section -->
+        <HBox spacing="30" VBox.vgrow="ALWAYS">
+
+            <!-- Top Selling Products -->
+            
+                
+                <TableView fx:id="Topcustomer" prefHeight="400" prefWidth="800" >
+                    <columns>
+                        <TableColumn fx:id="colbillno" text="Bill No" prefWidth="100"/>
+                        <TableColumn fx:id="coldate" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="colcusid" text="Customer Id" prefWidth="140"/>
+                        <TableColumn fx:id="colcusname" text="Customer Name" prefWidth="200"/>
+                        <TableColumn fx:id="colsubtotal" text="Subtotal" prefWidth="100"/>
+                        <TableColumn fx:id="colgranttotal" text="Grandtotal" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            
+
+            <!-- Best Customers -->
+           
+                <TableView fx:id="customersTable" prefHeight="400" prefWidth="800" >
+                    <columns>
+                        <TableColumn fx:id="colCustomerName" text="Customer Name" prefWidth="200"/>
+                        <TableColumn fx:id="colCustomerBills" text="No. of Bills" prefWidth="120"/>
+                        <TableColumn fx:id="colCustomerSpent" text="Total Spent" prefWidth="140"/>
+                    </columns>
+                </TableView>
+            
+
+        </HBox>
+    </VBox>
+</AnchorPane>

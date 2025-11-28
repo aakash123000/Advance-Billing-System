@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BillingController"
+            style="-fx-background-color:#ECF0F1;"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- 🔹 Logo at top-right -->
+    <ImageView fx:id="logoImage"
+               fitHeight="120" fitWidth="120"
+               preserveRatio="true"
+               AnchorPane.topAnchor="25"
+               AnchorPane.rightAnchor="25">
+        <image>
+            <Image url="/resources/images/logo.png"/>
+        </image>
+    </ImageView>
+
+    <!-- Main Container -->
+    <VBox spacing="30"
+          AnchorPane.topAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20"
+          AnchorPane.bottomAnchor="20">
+
+        <!-- Title -->
+        <Label text="Billing Management"
+               style="-fx-font-size:26px; -fx-font-weight:bold;"/>
+
+        <!-- Customer Details Row -->
+        <HBox spacing="25">
+            <Button text="ScanCustomer" fx:id="btnScanCustomer"
+                    onAction="#onScanCustomer"
+                    prefHeight="150" prefWidth="200"
+                    style="-fx-background-color:#1ABC9C; -fx-text-fill:white; -fx-font-weight:bold;"/>
+
+            <Button text="ScanProduct" fx:id="btnScanProduct"
+                    onAction="#onScanProduct"
+                    prefHeight="150" prefWidth="200"
+                    style="-fx-background-color:#1ABC9C; -fx-text-fill:white; -fx-font-weight:bold;"/>
+            <ComboBox fx:id="cmbRole" prefWidth="200"
+                          promptText="Select Role"
+                          style="-fx-background-radius: 8; -fx-border-radius: 8; 
+                                 -fx-border-color: #dcdcdc; -fx-padding: 8;">
+                </ComboBox>
+                <ComboBox fx:id="payment" prefWidth="200"
+                          promptText="Select Role"
+                          style="-fx-background-radius: 8; -fx-border-radius: 8; 
+                                 -fx-border-color: #dcdcdc; -fx-padding: 8;">
+                </ComboBox>
+                <Button text="Scan QR" fx:id="btnScanqr"
+                    onAction="#onScanqr"
+                    prefHeight="150" prefWidth="200"
+                    style="-fx-background-color:#1ABC9C; -fx-text-fill:white; -fx-font-weight:bold;"/>
+        </HBox>
+
+        <AnchorPane fx:id="billPane" prefWidth="1100" prefHeight="950"
+                    xmlns="http://javafx.com/javafx/25"
+                    xmlns:fx="http://javafx.com/fxml/1"
+                    style="-fx-background-color:#CED4DA;">
+            <children>
+
+                <VBox spacing="25"
+                      AnchorPane.topAnchor="20"
+                      AnchorPane.leftAnchor="20"
+                      AnchorPane.rightAnchor="20"
+                      AnchorPane.bottomAnchor="20">
+
+                    <!-- ===== HEADING ===== -->
+                    <VBox alignment="CENTER">
+                        <Label text="Aakash SuperMart" style="-fx-font-weight: bold;">
+                            <font>
+                                <Font size="32"/>
+                            </font>
+                        </Label>
+
+                        <Label text="Madurai - 12 | GSTN: ANBSD768ASDF | Ph: 9543845491"
+                               style="-fx-font-size: 18px;"/>
+                    </VBox>
+
+                    <!-- ===== BILL DETAILS ===== -->
+                    <HBox alignment="CENTER" spacing="40">
+
+                        <HBox spacing="25">
+                            <Label text="Bill No :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="billno" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+                            <Label text="Date :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="date" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+                            <Label text="Time :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="time" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+                            <Label text="Customer :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="cusname" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+                            <Label text="Cus ID :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="cusid" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+                            <Label text="Phone :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="cusphone" style="-fx-font-size:18px;"/>
+                        </HBox>
+                        
+                        <HBox spacing="25">
+                            <Label text="Discount :" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                            <Label fx:id="cusdiscount" style="-fx-font-size:18px;"/>
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- ===== TABLE VIEW FULL WIDTH ===== -->
+                    <TableView fx:id="billtable"
+                               VBox.vgrow="NEVER"
+                               prefHeight="900"
+                               prefWidth="500"
+                               style="-fx-font-size:16px;">
+                        <columns>
+                            <TableColumn fx:id="tableid" text="ID" prefWidth="150"/>
+                            <TableColumn fx:id="tblproduct" text="PRODUCT" prefWidth="400"/>
+                            <TableColumn fx:id="tableqty" text="QTY" prefWidth="200"/>
+                            <TableColumn fx:id="tblrate" text="RATE" prefWidth="200"/>
+                            <TableColumn fx:id="tblgst" text="GST" prefWidth="200"/>
+                            <TableColumn fx:id="tbltotal" text="TOTAL" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- ===== TOTAL SECTION ===== -->
+                    <HBox alignment="CENTER_RIGHT" spacing="40">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Sub Total :" style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+                            <Label fx:id="subtotal" style="-fx-font-size:22px;"/>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Discount :" style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+                            <Label fx:id="discount" style="-fx-font-size:22px;"/>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Grand Total :" style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+                            <Label fx:id="granttotal" style="-fx-font-size:22px;"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- ===== FOOTER ===== -->
+                    <VBox alignment="CENTER">
+                        <Label text="Thank you for Shopping!"
+                               style="-fx-font-weight:bold; -fx-font-size:26px;"/>
+                        <Label text="Visit Again!"
+                               style="-fx-font-size:22px;"/>
+                    </VBox>
+
+                </VBox>
+
+            </children>
+        </AnchorPane>
+
+        <!-- Bottom Buttons -->
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            
+            <TextField fx:id="txtmail" promptText="Email Address"
+                       prefWidth="250" prefHeight="45"/>
+
+            <Button text="Send Mail" fx:id="btnSendMail"
+                    onAction="#onSendMail"
+                    prefHeight="45" prefWidth="120"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Button text="Print Bill" fx:id="btnPrint"
+                    onAction="#onPrint"
+                    prefHeight="45" prefWidth="110"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

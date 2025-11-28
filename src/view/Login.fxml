@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.loginController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: linear-gradient(to right, #141E30, #243B55);">
+
+    <!-- Center VBox -->
+    <VBox alignment="CENTER" spacing="15" 
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" 
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+        
+        <!-- Card Background -->
+        <StackPane maxWidth="380" 
+                   style="-fx-background-color: white; -fx-background-radius: 20; 
+                          -fx-padding: 40; 
+                          -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0.2, 0, 8);">
+            <VBox spacing="20" alignment="CENTER">
+                
+                <!-- Logo -->
+                <ImageView fitHeight="150" fitWidth="150" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="resources/images/logo.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Title -->
+                <Label text="Welcome Back!" textFill="#1F2D3D" 
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+                <!-- Subtitle -->
+                <Label text="Login to your account" textFill="#5a6c7d" 
+                       style="-fx-font-size: 14px;"/>
+
+                <!-- Username -->
+                <TextField fx:id="txtUserid" promptText="User ID" prefWidth="250"
+                           style="-fx-background-radius: 8; -fx-border-radius: 8; 
+                                  -fx-border-color: #dcdcdc; -fx-padding: 8;"/>
+
+                <!-- Password -->
+                <PasswordField fx:id="txtPassword" promptText="Password" prefWidth="250"
+                               style="-fx-background-radius: 8; -fx-border-radius: 8; 
+                                      -fx-border-color: #dcdcdc; -fx-padding: 8;"/>
+
+                <!-- Role ComboBox -->
+                <ComboBox fx:id="cmbRole" prefWidth="250"
+                          promptText="Select Role"
+                          style="-fx-background-radius: 8; -fx-border-radius: 8; 
+                                 -fx-border-color: #dcdcdc; -fx-padding: 8;">
+                </ComboBox>
+
+                <!-- Login Button -->
+                <Button text="Login" fx:id="btnLogin"
+                        onAction="#handleLogin"
+                        style="-fx-background-color: linear-gradient(to right, #141E30, #243B55);
+                               -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-padding: 8 25 8 25;"
+                        prefWidth="250"/>
+
+                <!-- Register Button -->
+                <Button text="Register" fx:id="btnRegister"
+                        onAction="#handleRegister"
+                        style="-fx-background-color: transparent; -fx-text-fill: #243B55;
+                               -fx-border-color: #243B55; -fx-border-radius: 8; 
+                               -fx-font-weight: bold; -fx-padding: 8 25 8 25;"
+                        prefWidth="250"/>
+
+                <!-- Footer -->
+                <Label text="Forgot Password?" textFill="#6c7b8a" 
+                       style="-fx-font-size: 13px; -fx-underline: true;"/>
+            </VBox>
+        </StackPane>
+    </VBox>
+</AnchorPane>

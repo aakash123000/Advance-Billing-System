@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.CustomerController"
+            style="-fx-background-color:#ECF0F1;">
+
+    <HBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <!-- LEFT PANEL -->
+        <VBox spacing="20" style="-fx-background-color:white; -fx-border-radius:10;"
+              prefWidth="800" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Billing - Customer Management"
+                   style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+
+            <!-- ADD CUSTOMER -->
+            <VBox spacing="8">
+                <Label text="Add Customer" style="-fx-font-weight:bold; -fx-font-size:16;"/>
+                <TextField fx:id="addCusId" promptText="Customer ID" prefWidth="300"/>
+                <TextField fx:id="addCusName" promptText="Customer Name" prefWidth="300"/>
+                <TextField fx:id="addCusEmail" promptText="Email" prefWidth="300"/>
+                <TextField fx:id="addCusPhone" promptText="Phone Number" prefWidth="300"/>
+                <TextField fx:id="addCusDiscount" promptText="Discount %" prefWidth="300"/>
+                <TextField fx:id="addCusAddress" promptText="Address" prefWidth="300"/>
+                <Button text="Add Customer"
+                        onAction="#addCustomer"
+                        style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-border-radius:5;"
+                        prefWidth="150"/>
+            </VBox>
+
+            
+            <!-- SHOW ALL -->
+            <Button text="Show All Customers"
+                    onAction="#showAllCustomers"
+                    style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"
+                    prefWidth="200"/>
+
+        </VBox>
+
+        <!-- RIGHT PANEL - TABLE -->
+        <VBox HBox.hgrow="ALWAYS" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="10"/>
+            </padding>
+
+            <!-- TOP RIGHT LOGO -->
+            <AnchorPane prefWidth="150" prefHeight="150">
+                <children>
+                    <ImageView fx:id="logoImage"
+                               fitHeight="120"
+                               fitWidth="120"
+                               preserveRatio="true"
+                               AnchorPane.topAnchor="20"
+                               AnchorPane.rightAnchor="20">
+                        <image>
+                            <Image url="resources/images/logo.png"/>
+                        </image>
+                    </ImageView>
+                </children>
+            </AnchorPane>
+
+            <TableView fx:id="customerTable" prefHeight="900" prefWidth="0">
+                <columns>
+                    <TableColumn fx:id="colCusId" text="Customer ID" prefWidth="120"/>
+                    <TableColumn fx:id="colCusName" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="colCusEmail" text="Email" prefWidth="180"/>
+                    <TableColumn fx:id="colCusPhone" text="Phone" prefWidth="120"/>
+                    <TableColumn fx:id="colCusDiscount" text="Discount (%)" prefWidth="100"/>
+                    <TableColumn fx:id="colCusAddress" text="Address" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
+
+</AnchorPane>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="700" prefWidth="1200" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            xmlns="http://javafx.com/javafx/8" 
+            fx:controller="controller.EmployeController">
+
+    <!-- Sidebar -->
+    <VBox alignment="TOP_CENTER" prefWidth="220" spacing="15" 
+          style="-fx-background-color: #2C3E50;"
+          AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0">
+        <padding>
+            <Insets bottom="30" left="10" right="10" top="40" />
+        </padding>
+
+        <Label style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" 
+               text="Chasier Panel" />
+
+        
+        
+        <Button fx:id="btnCustomer" onAction="#customer" text="Customers" prefHeight="45" prefWidth="200"
+                style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-font-weight: bold;" />
+        <Button fx:id="btnBilling" onAction="#billing" text="Billing" prefHeight="45" prefWidth="200"
+                style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-font-weight: bold;" />
+        <Button fx:id="btnDashboard" onAction="#dashboard" text="Dashboard" prefHeight="45" prefWidth="200"
+                style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-font-weight: bold;" />
+        <Button fx:id="btnReport" onAction="#report" text="Report" prefHeight="45" prefWidth="200"
+                style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+        <Region VBox.vgrow="ALWAYS" />
+
+        
+    </VBox>
+
+        <!-- Main content area -->
+        <AnchorPane fx:id="mainContent" style="-fx-background-color: #ECF0F1;"
+                AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="220" AnchorPane.rightAnchor="0">
+
+        <StackPane fx:id="contentBox"
+                   AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                   AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <Label fx:id="lblWelcome" text="Welcome, Employee!"
+                   style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" />
+        </StackPane>
+
+</AnchorPane>
+
+</AnchorPane>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.EmployemanagementController"
+            style="-fx-background-color:#ECF0F1;"
+            prefWidth="800" prefHeight="600">
+
+    <!-- Logo at top-right -->
+    <ImageView fx:id="logoImage"
+               fitHeight="150" fitWidth="150"
+               preserveRatio="true"
+               pickOnBounds="true"
+               AnchorPane.topAnchor="20"
+               AnchorPane.rightAnchor="20">
+        <image>
+            <Image url="/resources/images/logo.png"/>
+        </image>
+    </ImageView>
+
+    <VBox spacing="20" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+        <Label text="Employee Management" style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+
+        <!-- 🔹 Add Cashier Section -->
+        <HBox spacing="10">
+            <TextField fx:id="txtId" promptText="Cashier ID" prefWidth="100"
+                       style="-fx-background-color:white; -fx-border-color:#27AE60; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <TextField fx:id="txtName" promptText="Name" prefWidth="200"
+                       style="-fx-background-color:white; -fx-border-color:#27AE60; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <TextField fx:id="txtEmail" promptText="Email" prefWidth="200"
+                       style="-fx-background-color:white; -fx-border-color:#27AE60; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <TextField fx:id="txtPassword" promptText="Password" prefWidth="200"
+                       style="-fx-background-color:white; -fx-border-color:#27AE60; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <Button text="Add" onAction="#addCashier"
+                    style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-border-radius:5;"/>
+        </HBox>
+        
+        <!-- 🔹update Section -->
+        <HBox spacing="10">
+            <TextField fx:id="enterid" promptText="Cashier ID" prefWidth="100"
+                       style="-fx-background-color:white; -fx-border-color:#2980B9; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <Button text="enterid" onAction="#enterid"
+                    style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"/>
+        </HBox>
+        
+        <!-- 🔹 edit Cashier Section -->
+        <HBox spacing="10">
+        <TextField fx:id="edittxtId" promptText="Cashier ID" prefWidth="100"
+                   style="-fx-background-color:white; -fx-border-color:#2980B9; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+        <TextField fx:id="edittxtName" promptText="Name" prefWidth="200"
+                   style="-fx-background-color:white; -fx-border-color:#2980B9; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+        <TextField fx:id="edittxtEmail" promptText="Email" prefWidth="200"
+                   style="-fx-background-color:white; -fx-border-color:#2980B9; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+        <TextField fx:id="edittxtPassword" promptText="Password" prefWidth="200"
+                   style="-fx-background-color:white; -fx-border-color:#2980B9; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+        <Button text="Edit" onAction="#EditCashier"
+                style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"/>
+        </HBox>
+
+
+        <!-- 🔹 Delete Cashier Section -->
+        <HBox spacing="10">
+            <TextField fx:id="deleteTxtId" promptText="Cashier ID" prefWidth="100"
+                       style="-fx-background-color:white; -fx-border-color:#C0392B; -fx-border-radius:5; -fx-focus-color:transparent;"/>
+            <Button text="Delete" onAction="#deleteCashier"
+                    style="-fx-background-color:#C0392B; -fx-text-fill:white; -fx-border-radius:5;"/>
+        </HBox>
+        
+        <!-- 🔹 Show All Section -->
+        <HBox spacing="10">
+            <Button text="Show All" onAction="#showAllCashiers"
+                    style="-fx-background-color:#2980B9; -fx-text-fill:white; -fx-border-radius:5;"/>
+        </HBox>
+
+
+        <!-- 🔹 TableView -->
+        <TableView fx:id="tableCashiers" VBox.vgrow="ALWAYS" onMouseClicked="#tableClicked">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="100"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="colPassword" text="Password" prefWidth="200"/>
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>
